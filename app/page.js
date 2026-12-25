@@ -1,16 +1,19 @@
+import ContactCta from "@/components/ContactCta";
 import Hero from "@/components/Hero";
+import JournalPreview from "@/components/JournalPreview";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
-import Image from "next/image";
-import ContactPage from "./contact/page";
+import TechStrip from "@/components/TechStrip";
 
 export default function Home() {
   return (
-    <div className="">
+    <main>
       <Hero />
+      <TechStrip />
       <Projects />
       <Skills />
-      <ContactPage />
-    </div>
+      <JournalPreview />
+      <ContactCta />
+    </main>
   );
 }

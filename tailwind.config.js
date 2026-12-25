@@ -4,20 +4,31 @@ module.exports = {
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./node_modules/flowbite/**/*.js",
+    "./lib/**/*.{js,jsx}",
+    "./data.js",
   ],
   theme: {
     extend: {
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+      colors: {
+        paper: "rgb(var(--paper) / <alpha-value>)",
+        "paper-soft": "rgb(var(--paper-soft) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        muted: "rgb(var(--muted) / <alpha-value>)",
+        line: "rgb(var(--line) / <alpha-value>)",
+        accent: "rgb(var(--accent) / <alpha-value>)",
+        "accent-soft": "rgb(var(--accent-soft) / <alpha-value>)",
+        lime: "rgb(var(--lime) / <alpha-value>)",
+      },
+      fontFamily: {
+        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       boxShadow: {
-        colorful:
-          "0 4px 6px -1px rgba(255, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 255, 0, 0.5), 0 1px 3px -1px rgba(0, 0, 255, 0.5)",
+        card: "0 22px 60px -28px rgba(20, 20, 18, 0.28)",
+        lift: "0 30px 70px -30px rgba(20, 20, 18, 0.38)",
       },
     },
   },
-  plugins: [require("flowbite/plugin")],
+  plugins: [],
 };

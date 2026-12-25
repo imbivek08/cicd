@@ -1,130 +1,109 @@
-"use client";
 import Image from "next/image";
-import React from "react";
-import { FaGithub, FaLinkedin, FaDownload } from "react-icons/fa";
 import Link from "next/link";
-import { useState } from "react";
+import { site } from "@/lib/site";
 
-const Hero = () => {
-  const [command, setCommand] = useState("");
-  const [output, setOutput] = useState(["devops engineer · ai enthusiast"]);
-
-  const runCommand = (event) => {
-    event.preventDefault();
-    const value = command.trim().toLowerCase();
-    if (!value) return;
-    const responses = {
-      help: "available: help, whoami, ls, clear",
-      whoami: "bivek — devops engineer · cloud enthusiast",
-      ls: "about/  projects/  skills/  contact/",
-    };
-    setOutput((current) => [
-      ...current,
-      `$ ${value}`,
-      responses[value] || `bash: ${value}: command not found`,
-    ]);
-    if (value === "clear") setOutput([]);
-    setCommand("");
-  };
-
+export default function Hero() {
   return (
-    <div className="relative overflow-hidden min-h-screen lg:min-h-[90vh] flex items-center">
-      {/* Animated background elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-green-500/5 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-orange-500/5 rounded-full blur-3xl animate-pulse delay-1000"></div>
-      </div>
-      
-      <div className="relative flex flex-col lg:flex-row justify-between items-center w-full lg:w-[85%] xl:w-[80%] mx-auto px-4 lg:px-0 py-12 lg:py-0 gap-12 lg:gap-8">
-        <div className="flex flex-col gap-6 w-full lg:w-1/2 animate-slide-up">
-          <div className="terminal-window w-full max-w-2xl">
-            <div className="terminal-titlebar">
-              <span className="terminal-dot bg-[#ff5f56]"></span><span className="terminal-dot bg-[#ffbd2e]"></span><span className="terminal-dot bg-[#27c93f]"></span>
-              <span className="ml-2">bash -- 80x24</span>
-            </div>
-            <div className="p-4 text-xs sm:text-sm">
-              {output.map((line, index) => (
-                <p key={`${line}-${index}`} className={line.startsWith("$") ? "text-[#79c0ff]" : "mt-2 text-[#8b949e]"}>
-                  {line}
-                </p>
-              ))}
-              <form onSubmit={runCommand} className="flex mt-2">
-                <span className="prompt">bivek@portfolio:~$&nbsp;</span>
-                <input
-                  value={command}
-                  onChange={(event) => setCommand(event.target.value)}
-                  aria-label="Terminal command"
-                  className="min-w-0 flex-1 bg-transparent text-[#d7e0d5] outline-none"
-                  placeholder="type help"
-                />
-              </form>
-            </div>
-          </div>
-          
-          <div className="space-y-4">
-            <h1 className="text-3xl sm:text-4xl lg:text-6xl xl:text-7xl font-bold leading-tight">
-              <span className="text-[#8b949e]">$ echo </span>
-              <span className="gradient-text inline-block">Bivek Yadav</span>
-            </h1>
-            <h2 className="text-xl sm:text-2xl lg:text-3xl text-[#ffa657] font-light">
-              DevOps Engineer<span className="terminal-cursor"></span>
-            </h2>
-          </div>
-          
-          <p className="text-[#8b949e] text-sm sm:text-base lg:text-lg leading-relaxed max-w-xl">
-            DevOps engineer focused on cloud infrastructure, automation, and reliable delivery.
-            I also build full-stack applications using TypeScript, Go, React, Docker, Kubernetes,
-            and AWS. I care about clean code, smooth deployments, and systems that actually work
-            in the real world.
+    <section className="relative overflow-hidden">
+      <div className="shell grid gap-14 pb-16 pt-12 sm:pt-16 lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-24 lg:pt-20">
+        <div className="lg:col-span-7">
+          <p className="eyebrow reveal-up">
+            Bivek Yadav · DevOps engineer
           </p>
-          
-          <div className="flex flex-wrap gap-4 pt-4">
-            <Link 
-              href="#projects"
-              className="group relative px-6 sm:px-8 py-3 sm:py-4 bg-[#238636] rounded-md font-semibold text-sm sm:text-base overflow-hidden transition-all hover:bg-[#2ea043]"
-            >
-              <span className="relative z-10 flex items-center gap-2">
-                View My Work
-              </span>
+
+          <h1 className="display reveal-up delay-1 mt-6 text-[clamp(3.15rem,8.2vw,6.75rem)]">
+            I build systems
+            <span className="block italic text-accent">that stay up.</span>
+          </h1>
+
+          <p className="reveal-up delay-2 mt-8 max-w-2xl text-base leading-8 text-muted sm:text-lg">
+            I’m a DevOps engineer focused on cloud infrastructure, automation,
+            and reliable delivery. I also build full-stack applications with
+            TypeScript, Go, React, Docker, Kubernetes, and AWS — with an eye
+            for clean code and systems that work in the real world.
+          </p>
+
+          <div className="reveal-up delay-3 mt-9 flex flex-wrap items-center gap-3">
+            <Link href="#projects" className="btn btn-dark">
+              Explore my work
+              <span aria-hidden="true">↓</span>
             </Link>
-            
-            <Link
-              href="/contact"
-              className="group px-6 sm:px-8 py-3 sm:py-4 glass-effect rounded-md font-semibold text-sm sm:text-base hover:bg-[#21262d] transition-all flex items-center gap-2"
-            >
-              Get In Touch
+            <Link href="/contact" className="btn btn-outline">
+              Get in touch
+              <span aria-hidden="true">↗</span>
             </Link>
           </div>
-          
-          <div className="flex gap-4 pt-4">
-            <Link href="https://github.com/imbivek08" target="_blank" className="p-3 glass-effect rounded-full hover:bg-white/10 hover:scale-110 transition-all glow-blue">
-              <FaGithub size={24} />
+
+          <div className="reveal-up delay-4 mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-[11px] font-extrabold uppercase tracking-[0.16em] text-muted">
+            <span className="inline-flex items-center gap-2 text-ink">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-70" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+              </span>
+              {site.availability}
+            </span>
+            <Link
+              href={site.github}
+              target="_blank"
+              rel="noreferrer"
+              className="transition-colors hover:text-accent"
+            >
+              GitHub ↗
             </Link>
-            <Link href="https://linkedin.com" target="_blank" className="p-3 glass-effect rounded-full hover:bg-white/10 hover:scale-110 transition-all glow-blue">
-              <FaLinkedin size={24} />
+            <Link
+              href={site.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="transition-colors hover:text-accent"
+            >
+              LinkedIn ↗
             </Link>
           </div>
         </div>
-        
-        <div className="w-full lg:w-1/2 flex justify-center lg:justify-end animate-fade-in">
-          <div className="relative group">
-            <div className="absolute -inset-1 bg-gradient-to-r from-green-600 via-emerald-600 to-orange-500 rounded-full blur-2xl opacity-40 group-hover:opacity-70 transition duration-1000 animate-pulse"></div>
-            <div className="relative w-56 h-56 sm:w-72 sm:h-72 lg:w-96 lg:h-96">
-              <div className="absolute inset-0 rounded-full overflow-hidden border-4 border-white/10">
-                <Image
-                  className="object-cover hover:scale-110 transition-transform duration-500"
-                  src="/Profile.jpeg"
-                  fill
-                  alt="Bivek Yadav"
-                  priority
-                />
+
+        <div className="reveal-up delay-2 lg:col-span-5">
+          <div className="relative mx-auto w-full max-w-[430px] lg:mr-0">
+            <div
+              className="absolute -right-4 -top-4 h-full w-full rounded-[32px] border border-ink/15"
+              aria-hidden="true"
+            />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[30px] border border-ink/10 bg-paper-soft shadow-card">
+              <Image
+                src="/bivek-portrait.jpg"
+                alt="Portrait of Bivek Yadav"
+                fill
+                priority
+                sizes="(min-width: 1024px) 38vw, 90vw"
+                className="object-cover transition-transform duration-700 ease-out hover:scale-[1.03]"
+              />
+              <div
+                className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink/75 to-transparent"
+                aria-hidden="true"
+              />
+              <div className="absolute left-5 top-5 rounded-full border border-ink/10 bg-paper/90 px-3.5 py-2 text-[10px] font-extrabold uppercase tracking-[0.18em] text-ink backdrop-blur">
+                Based in {site.location}
+              </div>
+              <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4 rounded-2xl bg-paper/95 p-4 text-ink shadow-card backdrop-blur">
+                <div>
+                  <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-muted">
+                    Hello, I’m
+                  </p>
+                  <p className="mt-1 font-display text-3xl leading-none">
+                    Bivek Yadav
+                  </p>
+                </div>
+                <Link
+                  href="/about"
+                  aria-label="More about Bivek Yadav"
+                  className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-ink text-paper transition-colors hover:bg-accent hover:text-ink"
+                >
+                  ↗
+                </Link>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
-};
-
-export default Hero;
+}
