@@ -1,42 +1,51 @@
-"use client";
-
-import React from "react";
+import Link from "next/link";
 import { project } from "@/data";
 import ProjectCard from "./ProjectCard";
 
-const Projects = () => {
+export default function Projects({ showHeading = true }) {
+  const [featured, ...rest] = project;
+
   return (
-    <div id="projects" className="relative text-white mx-auto w-full lg:w-[85%] xl:w-[80%] px-4 lg:px-0 py-16 lg:py-24">
-      {/* Background decoration */}
-      <div className="absolute top-1/4 right-1/4 w-72 h-72 bg-blue-500/5 rounded-full blur-3xl"></div>
-      
-      <div className="relative">
-        <div className="text-center mb-12 lg:mb-16">
-          <span className="text-[#7ee787] font-semibold tracking-wider uppercase text-sm">$ ls ./projects</span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mt-3 mb-4">
-            Featured{" "}
-            <span className="gradient-text">Projects</span>
-          </h1>
-          <p className="text-[#8b949e] text-sm sm:text-base max-w-2xl mx-auto">
-            Here are some of my recent projects showcasing my DevOps, cloud, and full-stack development skills
+    <section
+      id="projects"
+      className={`shell ${
+        showHeading ? "py-20 lg:py-28" : "pb-20 pt-2 lg:pb-28 lg:pt-4"
+      }`}
+    >
+      {showHeading && (
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <p className="eyebrow">Selected work</p>
+            <h2 className="display mt-5 text-[clamp(2.9rem,5.8vw,5.25rem)]">
+              Built to ship.
+              <span className="block italic text-accent">Built to last.</span>
+            </h2>
+          </div>
+          <p className="max-w-md text-base leading-8 text-muted lg:col-span-4 lg:pb-2">
+            A selection of projects where infrastructure, automation, and
+            application development meet.
           </p>
         </div>
-        
-        <div className="mx-auto max-w-6xl">
-          {project.map((item, index) => {
-            return (
-              <ProjectCard
-                key={item.id}
-                props={item}
-                index={index}
-                featured={index === 0}
-              />
-            );
-          })}
+      )}
+
+      <div className="mt-12 space-y-6 lg:mt-16">
+        {featured && <ProjectCard props={featured} index={0} featured />}
+
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {rest.map((item, index) => (
+            <ProjectCard key={item.id} props={item} index={index + 1} />
+          ))}
         </div>
       </div>
-    </div>
-  );
-};
 
-export default Projects;
+      {showHeading && (
+        <div className="mt-10 flex justify-end">
+          <Link href="/project" className="text-link">
+            View project index
+            <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      )}
+    </section>
+  );
+}
